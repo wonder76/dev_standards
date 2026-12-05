@@ -1,0 +1,2 @@
+# Local AI agent settings may contain secrets (GOLDEN_STD.md, Repository Setup Rule)
+.claude/settings.local.json

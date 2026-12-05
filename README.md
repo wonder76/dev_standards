@@ -10,7 +10,7 @@ This repository hosts the standard document; individual application projects dec
 
 ## Contents
 
-- `GOLDEN_STD.md` — the standard (specification v1.3.1)
+- `GOLDEN_STD.md` — the standard (specification v1.4.0)
 - `VERSION` — current specification version
 - `docs/` — reserved for module and supporting documentation
 
