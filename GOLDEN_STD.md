@@ -1,10 +1,10 @@
 # GOLDEN_STD.md - Universal Development & AI Agent Contract
 
-**Specification Version:** `1.3.1`
+**Specification Version:** `1.4.0`
 
-**Last Updated:** `2026-09-08`
+**Last Updated:** `2026-12-05`
 
-**Standard Identifier:** `STD-AGY-DEV-CONTRACT-V1.3.1`
+**Standard Identifier:** `STD-AGY-DEV-CONTRACT-V1.4.0`
 
 **Central Canonical Repository:** `https://github.com/wonder76/dev_standards`
 
@@ -39,6 +39,23 @@ Prefer boundaries that match the project's behavior and architecture; avoid arbi
 
 ---
 
+> [!CAUTION]
+> ### Repository Setup Rule: Local AI Agent Settings
+> AI coding assistants store locally approved commands (e.g. Claude Code "don't ask again") in `.claude/settings.local.json`. These entries can contain tokens, passwords, or API keys in clear text, so this file MUST never be committed.
+>
+> When creating, initializing, or first working in a repository, the agent must:
+> 1. Ensure the repository `.gitignore` contains `.claude/settings.local.json`; add it if missing. The repository rule travels with the repo and protects every clone and machine.
+> 2. Check the machine-wide ignore (`git config --global core.excludesFile`). If it is unset or does not cover `.claude/settings.local.json` (e.g. on a new machine), propose configuring it:
+>    ```bash
+>    git config --global core.excludesFile ~/.gitignore_global
+>    echo ".claude/settings.local.json" >> ~/.gitignore_global
+>    ```
+> 3. If the file is already tracked (`git ls-files .claude`), alert the user immediately: remove it from the index (`git rm --cached .claude/settings.local.json`) and treat any secret it contains, including in Git history, as compromised and to be rotated.
+>
+> Shared project settings (`.claude/settings.json`) are intended to be committed and are not affected by this rule.
+
+---
+
 > [!WARNING]
 > ### Universal Context & Conflict-Resolution Disclaimer
 > `GOLDEN_STD.md` defines universal engineering standards, safety invariants, and quality rules across software, embedded systems, and audio/acoustic engineering.
@@ -58,6 +75,7 @@ Prefer boundaries that match the project's behavior and architecture; avoid arbi
 
 | Version | Date | Author / Context | Changes / Additions |
 |---|---|---|---|
+| `1.4.0` | 2026-12-05 | wonder76 | Added Repository Setup Rule for local AI agent settings: `.claude/settings.local.json` must be ignored per repository and machine-wide, and an already-tracked copy must be reported and its secrets rotated. |
 | `1.3.1` | 2026-09-08 | wonder76 (personal fork) | Personal fork of the universal standard. Repository references and sync URLs repointed to `wonder76/dev_standards`; framework-specific UI examples (Streamlit) generalized to a framework-agnostic wording. Content baseline matches upstream v1.3.1. |
 | `1.3.1` | 2026-09-08 | Core Engineering | Required version bumps for application patches only, exempted documentation/test-only changes, assigned lifecycle state to each project, and added documentation-only validation rules. |
 | `1.3.0` | 2026-09-08 | Core Engineering | Added initial modular development contract (§0), explicit module-to-doc mapping and post-patch obligations (§2), and aligned module comments, done criteria, and agent template. |
