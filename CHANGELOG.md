@@ -6,6 +6,7 @@ Published editions of `GOLDEN_STD.md`. The full history, including upstream edit
 
 - **Standard**: added the Repository Setup Rule for local AI agent settings. `.claude/settings.local.json` can contain tokens or passwords from commands approved with "don't ask again", so agents must keep it in the repository `.gitignore`, check the machine-wide `core.excludesFile`, and report and rotate secrets if the file is already tracked.
 - **Repository**: added `.gitignore` applying the same rule to this repository.
+- **README**: clarified that the Alpha stage describes the standard's maturity, while its specification version follows its own `1.x` series independently of application lifecycle versioning.
 - **Docs/Test**: synchronized header, identifier, revision history, `VERSION`, README badge, and this changelog. Validation: `git diff --check` clean, version strings consistent across files, Markdown links checked. No application suite applies (documentation-only repository).
 
 ## 1.3.1 (2026-09-08)

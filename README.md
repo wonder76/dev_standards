@@ -6,7 +6,9 @@ Canonical repository for `GOLDEN_STD.md`, the personal Universal Development & A
 
 ## Lifecycle
 
-Project stage: **Alpha** (`0.x.y`-style continuous revision of the standard itself).
+Project stage: **Alpha**: the standard is under continuous revision.
+
+The stage describes maturity, not the version number. The specification keeps its own version series (currently `1.x`, inherited from upstream) and is versioned independently of application lifecycle stages, as defined in §8 of `GOLDEN_STD.md`. The `0.x.y` series for Alpha applies to application projects, not to this standard.
 
 This repository hosts the standard document; individual application projects declare their own lifecycle stage in their `README.md` or `AGENTS.md`.
 
