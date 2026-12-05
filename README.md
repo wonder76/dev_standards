@@ -1,6 +1,6 @@
 # dev_standards
 
-![Specification](https://img.shields.io/badge/specification-v1.4.0-blue)
+![Specification](https://img.shields.io/badge/specification-v1.5.0-blue)
 
 Canonical repository for `GOLDEN_STD.md`, the personal Universal Development & AI Agent Contract of wonder76.
 
@@ -14,7 +14,7 @@ This repository hosts the standard document; individual application projects dec
 
 ## Contents
 
-- `GOLDEN_STD.md` — the standard (specification v1.4.0)
+- `GOLDEN_STD.md` — the standard (specification v1.5.0)
 - `VERSION` — current specification version
 - `CHANGELOG.md` — published specification editions
 - `docs/` — reserved for module and supporting documentation

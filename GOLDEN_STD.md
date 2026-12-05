@@ -1,10 +1,10 @@
 # GOLDEN_STD.md - Universal Development & AI Agent Contract
 
-**Specification Version:** `1.4.0`
+**Specification Version:** `1.5.0`
 
 **Last Updated:** `2026-12-05`
 
-**Standard Identifier:** `STD-AGY-DEV-CONTRACT-V1.4.0`
+**Standard Identifier:** `STD-AGY-DEV-CONTRACT-V1.5.0`
 
 **Central Canonical Repository:** `https://github.com/wonder76/dev_standards`
 
@@ -75,6 +75,7 @@ Prefer boundaries that match the project's behavior and architecture; avoid arbi
 
 | Version | Date | Author / Context | Changes / Additions |
 |---|---|---|---|
+| `1.5.0` | 2026-12-05 | wonder76 | Added Rewritten Remote History rule (§1): detect force-pushed history on fetch, preserve local work, realign with `git reset --hard origin/<branch>`, and use `--force-with-lease` when rewriting. |
 | `1.4.0` | 2026-12-05 | wonder76 | Added Repository Setup Rule for local AI agent settings: `.claude/settings.local.json` must be ignored per repository and machine-wide, and an already-tracked copy must be reported and its secrets rotated. |
 | `1.3.1` | 2026-09-08 | wonder76 (personal fork) | Personal fork of the universal standard. Repository references and sync URLs repointed to `wonder76/dev_standards`; framework-specific UI examples (Streamlit) generalized to a framework-agnostic wording. Content baseline matches upstream v1.3.1. |
 | `1.3.1` | 2026-09-08 | Core Engineering | Required version bumps for application patches only, exempted documentation/test-only changes, assigned lifecycle state to each project, and added documentation-only validation rules. |
@@ -120,6 +121,23 @@ git diff --check
 ```
 
 Stage explicit files only. Do not use broad staging (`git add .` or `git add -A`) when the worktree contains unrelated or untracked files.
+
+### Rewritten Remote History
+
+Remote history may be rewritten on purpose, for example to remove an exposed email address or secret, followed by a force push. Every existing clone then holds the old commits and must be realigned before further work.
+
+At the start of work in an existing clone, run `git fetch origin`. If it reports a `(forced update)`, or the local branch and its upstream have diverged without a known local reason, treat the remote history as rewritten:
+
+1. Do not merge, rebase, or push the old local history: it would reintroduce the removed commits and their data.
+2. Check for local work first: `git status` and `git log origin/<branch>..<branch>`. If uncommitted changes or unpushed commits exist, preserve them (e.g. `git branch backup/<branch>` and `git stash`) and ask the user before continuing.
+3. Only when no local work would be lost, realign the branch:
+   ```bash
+   git fetch origin
+   git reset --hard origin/<branch>
+   ```
+4. Re-apply any preserved work on top of the new history (e.g. `git cherry-pick` or `git stash pop`), then delete the backup branch once the user confirms.
+
+When rewriting history yourself, use `git push --force-with-lease`, never a bare `--force`, and tell the user which branches and tags were rewritten so that other clones and machines can be realigned.
 
 ---
 
